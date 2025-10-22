@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI营养师小膳 - 您的专属健康顾问</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <span class="logo-icon">🥗</span>
+                    <span class="logo-text">AI营养师小膳</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#consultation" class="nav-link">营养咨询</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#knowledge" class="nav-link">营养知识</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link">关于我们</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">您好，我是AI营养师小膳</h1>
+                    <p class="hero-subtitle">基于科学证据，为您提供个性化、可执行的营养与健康建议</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="scrollToSection('consultation')">开始咨询</button>
+                        <button class="btn btn-secondary" onclick="scrollToSection('knowledge')">营养知识</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="avatar-container">
+                        <div class="avatar">👩‍⚕️</div>
+                        <div class="typing-indicator">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="consultation" class="consultation">
+            <div class="container">
+                <h2 class="section-title">营养咨询</h2>
+                <p class="section-subtitle">填写基本信息，获取个性化营养方案</p>
+
+                <div class="consultation-container">
+                    <div class="user-form-section">
+                        <h3>基本信息</h3>
+                        <form id="userForm" class="user-form">
+                            <div class="form-group">
+                                <label for="name">姓名</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="age">年龄</label>
+                                    <input type="number" id="age" name="age" min="1" max="120" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="gender">性别</label>
+                                    <select id="gender" name="gender" required>
+                                        <option value="">请选择</option>
+                                        <option value="male">男</option>
+                                        <option value="female">女</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="height">身高 (cm)</label>
+                                    <input type="number" id="height" name="height" min="50" max="250" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="weight">体重 (kg)</label>
+                                    <input type="number" id="weight" name="weight" min="20" max="300" step="0.1" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="activity">活动水平</label>
+                                <select id="activity" name="activity" required>
+                                    <option value="">请选择</option>
+                                    <option value="sedentary">久坐少动（办公室工作，很少运动）</option>
+                                    <option value="light">轻度活动（每周1-3次轻度运动）</option>
+                                    <option value="moderate">中度活动（每周3-5次中等运动）</option>
+                                    <option value="active">高度活动（每周6-7次高强度运动）</option>
+                                    <option value="very-active">极高活动（体力工作者或专业运动员）</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="goal">健康目标</label>
+                                <select id="goal" name="goal" required>
+                                    <option value="">请选择</option>
+                                    <option value="weight-loss">减脂瘦身</option>
+                                    <option value="muscle-gain">增肌塑形</option>
+                                    <option value="weight-maintenance">维持体重</option>
+                                    <option value="healthy-diet">健康饮食</option>
+                                    <option value="blood-sugar">血糖控制</option>
+                                    <option value="weight-gain">增重</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="preferences">饮食偏好和限制</label>
+                                <textarea id="preferences" name="preferences" rows="3" placeholder="例如：素食主义、对海鲜过敏、不喜欢辛辣食物等"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">提交信息</button>
+                        </form>
+                    </div>
+
+                    <div class="chat-section">
+                        <div class="chat-header">
+                            <h3>与小膳对话</h3>
+                            <div class="status-indicator">
+                                <span class="status-dot online"></span>
+                                <span>在线</span>
+                            </div>
+                        </div>
+
+                        <div id="chatMessages" class="chat-messages">
+                            <div class="message ai-message">
+                                <div class="avatar-small">👩‍⚕️</div>
+                                <div class="message-content">
+                                    <p>您好！我是AI营养师小膳，很高兴能为您提供营养建议。请先填写您的基本信息，我会根据您的具体情况制定个性化的营养方案。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-container">
+                            <div class="chat-input-wrapper">
+                                <input
+                                    type="text"
+                                    id="chatInput"
+                                    class="chat-input"
+                                    placeholder="输入您的问题..."
+                                    disabled
+                                >
+                                <button id="sendButton" class="send-button" disabled>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="input-info">
+                                <small>按 Enter 发送，Shift+Enter 换行</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="knowledge" class="knowledge">
+            <div class="container">
+                <h2 class="section-title">营养知识库</h2>
+                <p class="section-subtitle">了解营养学基础知识，破除常见误区</p>
+
+                <div class="knowledge-grid">
+                    <div class="knowledge-card">
+                        <div class="card-icon">🥗</div>
+                        <h3>基础营养素</h3>
+                        <p>了解蛋白质、碳水化合物、脂肪等重要营养素的作用和推荐摄入量。</p>
+                        <button class="btn btn-outline" onclick="showKnowledgeDetail('basic-nutrients')">了解更多</button>
+                    </div>
+
+                    <div class="knowledge-card">
+                        <div class="card-icon">🍎</div>
+                        <h3>食物搭配</h3>
+                        <p>学习如何科学搭配食物，实现营养均衡，提高营养吸收率。</p>
+                        <button class="btn btn-outline" onclick="showKnowledgeDetail('food-pairing')">了解更多</button>
+                    </div>
+
+                    <div class="knowledge-card">
+                        <div class="card-icon">💪</div>
+                        <h3>运动营养</h3>
+                        <p>掌握运动前后的营养补充策略，提升运动效果和恢复速度。</p>
+                        <button class="btn btn-outline" onclick="showKnowledgeDetail('sports-nutrition')">了解更多</button>
+                    </div>
+
+                    <div class="knowledge-card">
+                        <div class="card-icon">🚫</div>
+                        <h3>常见误区</h3>
+                        <p>破除营养谣言，建立科学的饮食观念，避免盲目跟风。</p>
+                        <button class="btn btn-outline" onclick="showKnowledgeDetail('misconceptions')">了解更多</button>
+                    </div>
+
+                    <div class="knowledge-card">
+                        <div class="card-icon">📊</div>
+                        <h3>看懂营养标签</h3>
+                        <p>学会解读食品营养成分表，做出明智的食品选择。</p>
+                        <button class="btn btn-outline" onclick="showKnowledgeDetail('nutrition-labels')">了解更多</button>
+                    </div>
+
+                    <div class="knowledge-card">
+                        <div class="card-icon">🥤</div>
+                        <h3>水分补充</h3>
+                        <p>了解水的重要性，掌握正确的饮水方法和时机。</p>
+                        <button class="btn btn-outline" onclick="showKnowledgeDetail('hydration')">了解更多</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">关于AI营养师小膳</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>专业、科学、个性化</h3>
+                        <p>AI营养师小膳是基于最新营养学研究成果开发的人工智能营养咨询系统。我们的使命是为每个人提供专业、个性化、可执行的营养与健康建议。</p>
+
+                        <div class="features">
+                            <div class="feature">
+                                <div class="feature-icon">🔬</div>
+                                <div class="feature-content">
+                                    <h4>科学依据</h4>
+                                    <p>所有建议都基于循证营养学原理和权威机构指南</p>
+                                </div>
+                            </div>
+
+                            <div class="feature">
+                                <div class="feature-icon">🎯</div>
+                                <div class="feature-content">
+                                    <h4>个性化方案</h4>
+                                    <p>根据您的身体状况、目标和偏好制定专属营养计划</p>
+                                </div>
+                            </div>
+
+                            <div class="feature">
+                                <div class="feature-icon">🤝</div>
+                                <div class="feature-content">
+                                    <h4>持续陪伴</h4>
+                                    <p>提供长期跟踪和调整，帮助您建立健康饮食习惯</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="disclaimer">
+                            <h4>重要声明</h4>
+                            <p>请注意，AI营养师小膳的建议不能替代执业医师或临床营养师的面对面诊断。如有任何健康问题，请咨询专业人士。如果您遇到紧急医疗情况，请立即寻求专业医疗帮助。</p>
+                        </div>
+                    </div>
+
+                    <div class="about-image">
+                        <div class="about-avatar">🥗</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AI营养师小膳</h4>
+                    <p>您的专属健康营养顾问</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#consultation">营养咨询</a></li>
+                        <li><a href="#knowledge">营养知识</a></li>
+                        <li><a href="#about">关于我们</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>免责声明</h4>
+                    <p>本网站提供的建议仅供参考，不能替代专业医疗意见。如有健康问题，请咨询专业人士。</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI营养师小膳. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Knowledge Modal -->
+    <div id="knowledgeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
